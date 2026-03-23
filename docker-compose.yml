@@ -1,0 +1,18 @@
+services:
+  vehicle-control-api:
+    # Instrui o Docker Compose a construir a imagem a partir do Dockerfile local
+    build: .
+
+    # Nome do container para facilitar identificação nos logs e comandos
+    container_name: vehicle-control-api
+
+    # Mapeia a porta 3000 do container para a porta 3000 do host
+    # Formato: "porta_do_host:porta_do_container"
+    ports:
+      - "3000:3000"
+
+    environment:
+      - NODE_ENV=production
+
+    # Reinicia o container automaticamente caso ele caia por erro
+    restart: unless-stopped
